@@ -221,11 +221,39 @@ tr.status-filler td:not(.col-action) {
     color: var(--text);
 }
 
-/* Footer */
 footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 1rem;
+    padding-top: 2rem; /* Add a little visual breathing room above the footer */
+    border-top: 1px solid var(--border);
+}
+
+#sources p,
+#sources li {
+    font-size: 0.75rem;
+    color: var(--muted);
+    list-style: none;
+    margin-bottom: 0.25rem;
+}
+
+#sources a {
+    color: var(--muted);
+    text-decoration: none;
+}
+
+#sources a:hover {
+    text-decoration: underline;
+    color: var(--text);
+}
+
+#footer-actions {
     display: flex;
     gap: 1rem;
 }
+
 button {
     padding: 0.5rem 1rem;
     border: 1px solid var(--border);

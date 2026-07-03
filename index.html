@@ -109,14 +109,37 @@
         </main>
 
         <footer>
-            <button id="btn-export">Export CSV</button>
-            <button id="btn-import">Import CSV</button>
-            <input
-                type="file"
-                id="file-import"
-                accept=".csv"
-                style="display: none"
-            />
+            <div id="sources">
+                <p>Sources:</p>
+                <ul>
+                    <li>
+                        <a
+                            href="https://gist.github.com/CharlieScarver/ef5d6f43a7c3b63ec1cc4dbce66f5579"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            >CharlieScarver's Gist (Forked from austinpray)</a
+                        >
+                    </li>
+                    <li>
+                        <a
+                            href="https://old.reddit.com/r/adventuretime/comments/ge52c8/adventure_time_fullerreduced_viewing_guide_long/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            >reapertuesday's Fuller/Reduced Viewing Guide</a
+                        >
+                    </li>
+                </ul>
+            </div>
+            <div id="footer-actions">
+                <button id="btn-export">Export CSV</button>
+                <button id="btn-import">Import CSV</button>
+                <input
+                    type="file"
+                    id="file-import"
+                    accept=".csv"
+                    style="display: none"
+                />
+            </div>
         </footer>
 
         <script src="data.js"></script>
