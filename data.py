@@ -6,17 +6,12 @@ OUTPUT_FILE = "data.js"
 
 
 def format_episode(row):
-    """Parses a CSV row, cleans whitespace/asterisks, and formats it."""
-    reason = " | ".join(row[4:]).strip()
-    title = row[2].strip().rstrip("*").strip()
+    reason = " | ".join(row[4:]).strip().strip('"')
+    title = row[2].strip().strip('"').rstrip("*").strip()
 
-    status = row[3].strip().capitalize()
-    if status == "Required":
-        status = "Required"
-    elif status == "Recommended":
-        status = "Recommended"
-    elif status == "Filler":
-        status = "Filler"
+    status = row[3].strip().strip('"').capitalize()
+    if status not in ["Required", "Recommended", "Filler"]:
+        status = row[3].strip().strip('"').title()
 
     return {
         "id": f"S{int(row[0].strip()):02d}E{int(row[1].strip()):02d}",
@@ -32,7 +27,16 @@ def main():
     episodes = []
 
     with open(INPUT_FILE, "r", encoding="utf-8") as f:
-        reader = csv.reader(f, delimiter=",")
+        # Read lines to fix smart quotes before CSV parsing
+        fixed_lines = []
+        for line in f:
+            # Replace curly/smart double quotes and single quotes with standard ones
+            fixed_line = line.replace("\u201c", '"').replace("\u201d", '"')
+            fixed_line = fixed_line.replace("\u2018", "'").replace("\u2019", "'")
+            fixed_lines.append(fixed_line)
+
+        # Parse the cleaned lines
+        reader = csv.reader(fixed_lines, delimiter=",")
         next(reader)  # Skip header
 
         for row in reader:

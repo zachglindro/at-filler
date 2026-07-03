@@ -38,7 +38,8 @@ body {
 }
 
 header,
-nav,
+nav#filters,
+#bulk-actions,
 main,
 footer {
     max-width: 960px;
@@ -54,7 +55,6 @@ h1 {
     font-size: 0.875rem;
 }
 
-/* Filters */
 #filters {
     display: flex;
     gap: 1rem;
@@ -69,7 +69,6 @@ select {
     font-family: inherit;
 }
 
-/* Table */
 table {
     width: 100%;
     border-collapse: collapse;
@@ -98,13 +97,28 @@ th {
     font-size: 0.875rem;
 }
 
-/* Row States */
-tr.watched {
+/* User Tracking States */
+tr.watched td:not(.col-action) {
     background: var(--watched-bg);
 }
-tr.skipped td {
+tr.skipped td:not(.col-action) {
     color: var(--skipped-text);
     text-decoration: line-through;
+}
+
+/* Guide Status Typographic Hierarchy (Applied to Row) */
+tr.status-required td:not(.col-action) {
+    font-weight: 600;
+    color: var(--text);
+}
+tr.status-recommended td:not(.col-action) {
+    font-weight: 400;
+    color: var(--muted);
+}
+tr.status-filler td:not(.col-action) {
+    font-weight: 400;
+    font-style: italic;
+    color: var(--border);
 }
 
 /* Action Buttons */
@@ -133,7 +147,37 @@ tr.skipped td {
     color: #fff;
 }
 
-/* Footer */
+/* Bulk Actions */
+#bulk-actions {
+    display: none;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid var(--border);
+}
+#bulk-actions.active {
+    display: flex;
+}
+
+#bulk-count {
+    font-size: 0.875rem;
+    color: var(--muted);
+    margin-right: auto;
+}
+.bulk-btn {
+    font-size: 0.75rem;
+    padding: 0.25rem 0.5rem;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--muted);
+    border-radius: 3px;
+    cursor: pointer;
+}
+.bulk-btn:hover {
+    background: var(--border);
+    color: var(--text);
+}
+
 footer {
     display: flex;
     gap: 1rem;
