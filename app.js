@@ -1,30 +1,31 @@
 (function () {
   const STORAGE_KEY = "at-tracker-state";
 
-  // 1. SANITIZE DATA
+  // 1. SANITIZE DATA ONCE
   EPISODES.forEach((ep) => {
     ep.title = ep.title.replace(/"/g, "");
     ep.status = ep.status.replace(/"/g, "");
     ep.reason = ep.reason.replace(/"/g, "");
   });
 
-  // 2. INITIALIZE STATE (Including Filters)
+  // 2. INITIALIZE STATE
+  const defaultFilters = { season: [], guide: [], user: [] };
   const savedState = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
 
-  // Helper to clean old broken states from LocalStorage
-  const cleanFilters = (filters) => {
-    if (!filters) return { season: "all", guide: "all", user: "all" };
-    return {
-      season: String(filters.season || "all").replace(/"/g, ""),
-      guide: String(filters.guide || "all").replace(/"/g, ""),
-      user: String(filters.user || "all").replace(/"/g, ""),
-    };
+  const parseFilterArray = (val) => {
+    if (Array.isArray(val)) return val;
+    if (val && val !== "all") return [val];
+    return [];
   };
 
   const state = {
     userStatuses:
       savedState && savedState.userStatuses ? savedState.userStatuses : {},
-    filters: cleanFilters(savedState ? savedState.filters : null),
+    filters: {
+      season: parseFilterArray(savedState?.filters?.season),
+      guide: parseFilterArray(savedState?.filters?.guide),
+      user: parseFilterArray(savedState?.filters?.user),
+    },
     currentFilteredIds: [],
   };
 
@@ -33,56 +34,59 @@
   const statsEl = document.getElementById("progress-stats");
   const bulkContainer = document.getElementById("bulk-actions");
   const bulkCount = document.getElementById("bulk-count");
+  const filtersNav = document.getElementById("filters");
+  const seasonContainer = document.getElementById("season-filters");
 
-  const filterSeason = document.getElementById("filter-season");
-  const filterGuide = document.getElementById("filter-guide");
-  const filterUser = document.getElementById("filter-user");
-
-  // Populate Seasons
+  // Dynamically create Season pills
   const seasons = [...new Set(EPISODES.map((e) => e.season))].sort(
     (a, b) => a - b,
   );
   seasons.forEach((s) => {
-    const opt = document.createElement("option");
-    opt.value = s;
-    opt.textContent = `Season ${s}`;
-    filterSeason.appendChild(opt);
+    const btn = document.createElement("button");
+    btn.className = "filter-btn";
+    btn.dataset.filter = "season";
+    btn.dataset.value = s;
+    btn.textContent = `S${String(s).padStart(2, "0")}`;
+    seasonContainer.appendChild(btn);
   });
 
-  // Pre-select saved filters
-  filterSeason.value = state.filters.season;
-  filterGuide.value = state.filters.guide;
-  filterUser.value = state.filters.user;
+  // Sync UI with loaded state
+  function syncFilterUI() {
+    filtersNav.querySelectorAll(".filter-btn").forEach((btn) => {
+      const type = btn.dataset.filter;
+      const val = btn.dataset.value;
+
+      if (val === "all") {
+        btn.classList.toggle("active", state.filters[type].length === 0);
+      } else {
+        const checkVal = type === "season" ? parseInt(val) : val;
+        btn.classList.toggle("active", state.filters[type].includes(checkVal));
+      }
+    });
+  }
+  syncFilterUI();
 
   // 4. CORE RENDER
   function render() {
     const filtered = EPISODES.filter((ep) => {
-      if (
-        state.filters.season !== "all" &&
-        ep.season !== parseInt(state.filters.season)
-      )
-        return false;
-      if (state.filters.guide !== "all" && ep.status !== state.filters.guide)
-        return false;
-
-      const uStatus = state.userStatuses[ep.id];
-      if (state.filters.user === "watched" && uStatus !== "watched")
-        return false;
-      if (state.filters.user === "skipped" && uStatus !== "skipped")
-        return false;
-      if (state.filters.user === "unwatched" && uStatus !== undefined)
-        return false;
-
-      return true;
+      const matchesSeason =
+        state.filters.season.length === 0 ||
+        state.filters.season.includes(ep.season);
+      const matchesGuide =
+        state.filters.guide.length === 0 ||
+        state.filters.guide.includes(ep.status);
+      const uStatus = state.userStatuses[ep.id] || "unwatched";
+      const matchesUser =
+        state.filters.user.length === 0 || state.filters.user.includes(uStatus);
+      return matchesSeason && matchesGuide && matchesUser;
     });
 
     state.currentFilteredIds = filtered.map((ep) => ep.id);
 
-    // Toggle bulk bar
     const isFiltered =
-      state.filters.season !== "all" ||
-      state.filters.guide !== "all" ||
-      state.filters.user !== "all";
+      state.filters.season.length > 0 ||
+      state.filters.guide.length > 0 ||
+      state.filters.user.length > 0;
     bulkContainer.classList.toggle("active", isFiltered);
     if (isFiltered)
       bulkCount.textContent = `Acting on ${filtered.length} episodes`;
@@ -117,7 +121,6 @@
     statsEl.textContent = `${totalWatched} Watched · ${totalSkipped} Skipped · ${EPISODES.length - totalWatched - totalSkipped} Remaining`;
   }
 
-  // 5. PERSIST STATE
   function saveState() {
     localStorage.setItem(
       STORAGE_KEY,
@@ -128,19 +131,22 @@
     );
   }
 
-  // 6. EVENT LISTENERS
-  filterSeason.addEventListener("change", (e) => {
-    state.filters.season = e.target.value;
-    saveState();
-    render();
-  });
-  filterGuide.addEventListener("change", (e) => {
-    state.filters.guide = e.target.value;
-    saveState();
-    render();
-  });
-  filterUser.addEventListener("change", (e) => {
-    state.filters.user = e.target.value;
+  // 5. EVENT LISTENERS
+  filtersNav.addEventListener("click", (e) => {
+    const btn = e.target.closest(".filter-btn");
+    if (!btn) return;
+    const type = btn.dataset.filter;
+    const val = btn.dataset.value;
+
+    if (val === "all") {
+      state.filters[type] = [];
+    } else {
+      const checkVal = type === "season" ? parseInt(val) : val;
+      const index = state.filters[type].indexOf(checkVal);
+      if (index > -1) state.filters[type].splice(index, 1);
+      else state.filters[type].push(checkVal);
+    }
+    syncFilterUI();
     saveState();
     render();
   });
@@ -150,11 +156,9 @@
     if (!btn) return;
     const id = btn.closest("tr").dataset.id;
     const action = btn.dataset.action;
-
     state.userStatuses[id] =
       state.userStatuses[id] === action ? undefined : action;
     if (state.userStatuses[id] === undefined) delete state.userStatuses[id];
-
     saveState();
     render();
   });
@@ -163,22 +167,18 @@
     const btn = e.target.closest("[data-bulk]");
     if (!btn) return;
     const action = btn.dataset.bulk;
-
     state.currentFilteredIds.forEach((id) => {
       if (action === "clear") delete state.userStatuses[id];
       else state.userStatuses[id] = action;
     });
-
     saveState();
     render();
   });
 
-  // 7. CSV EXPORT
   document.getElementById("btn-export").addEventListener("click", () => {
     let csv = "ID,Title,Guide Status,Reason,User Status\n";
     EPISODES.forEach((ep) => {
-      const uStatus = state.userStatuses[ep.id] || "";
-      csv += `${ep.id},"${ep.title}","${ep.status}","${ep.reason}","${uStatus}"\n`;
+      csv += `${ep.id},"${ep.title}","${ep.status}","${ep.reason}","${state.userStatuses[ep.id] || ""}"\n`;
     });
     const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
     const url = URL.createObjectURL(blob);
@@ -189,7 +189,6 @@
     URL.revokeObjectURL(url);
   });
 
-  // 8. CSV IMPORT
   const fileInput = document.getElementById("file-import");
   document
     .getElementById("btn-import")

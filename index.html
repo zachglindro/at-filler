@@ -13,22 +13,75 @@
         </header>
 
         <nav id="filters">
-            <select id="filter-season">
-                <option value="all">All Seasons</option>
-                <!-- Populated by JS -->
-            </select>
-            <select id="filter-guide">
-                <option value="all">All Guide Status</option>
-                <option value="Required">Required</option>
-                <option value="Recommended">Recommended</option>
-                <option value="Filler">Filler</option>
-            </select>
-            <select id="filter-user">
-                <option value="all">All Tracking</option>
-                <option value="watched">Watched</option>
-                <option value="skipped">Skipped</option>
-                <option value="unwatched">Unwatched</option>
-            </select>
+            <div class="filter-group" id="season-filters">
+                <button
+                    class="filter-btn active"
+                    data-filter="season"
+                    data-value="all"
+                >
+                    All
+                </button>
+            </div>
+            <div class="filter-group" id="guide-filters">
+                <button
+                    class="filter-btn active"
+                    data-filter="guide"
+                    data-value="all"
+                >
+                    All Types
+                </button>
+                <button
+                    class="filter-btn"
+                    data-filter="guide"
+                    data-value="Required"
+                >
+                    Required
+                </button>
+                <button
+                    class="filter-btn"
+                    data-filter="guide"
+                    data-value="Recommended"
+                >
+                    Recommended
+                </button>
+                <button
+                    class="filter-btn"
+                    data-filter="guide"
+                    data-value="Filler"
+                >
+                    Filler
+                </button>
+            </div>
+            <div class="filter-group" id="user-filters">
+                <button
+                    class="filter-btn active"
+                    data-filter="user"
+                    data-value="all"
+                >
+                    All Status
+                </button>
+                <button
+                    class="filter-btn"
+                    data-filter="user"
+                    data-value="watched"
+                >
+                    Watched
+                </button>
+                <button
+                    class="filter-btn"
+                    data-filter="user"
+                    data-value="skipped"
+                >
+                    Skipped
+                </button>
+                <button
+                    class="filter-btn"
+                    data-filter="user"
+                    data-value="unwatched"
+                >
+                    Unwatched
+                </button>
+            </div>
         </nav>
 
         <div id="bulk-actions">
@@ -48,19 +101,17 @@
                         <th class="col-status">Guide</th>
                     </tr>
                 </thead>
-                <tbody id="episode-list">
-                    <!-- Populated by JS -->
-                </tbody>
+                <tbody id="episode-list"></tbody>
             </table>
         </main>
 
         <footer>
-            <button id="btn-export">Export Data</button>
-            <button id="btn-import">Import Data</button>
+            <button id="btn-export">Export CSV</button>
+            <button id="btn-import">Import CSV</button>
             <input
                 type="file"
                 id="file-import"
-                accept=".json"
+                accept=".csv"
                 style="display: none"
             />
         </footer>

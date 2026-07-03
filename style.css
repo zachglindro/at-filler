@@ -55,20 +55,36 @@ h1 {
     font-size: 0.875rem;
 }
 
-#filters {
+/* Filter Pills */
+.filter-group {
     display: flex;
-    gap: 1rem;
     flex-wrap: wrap;
-}
-select {
-    padding: 0.5rem;
-    border: 1px solid var(--border);
-    border-radius: 4px;
-    background: var(--bg);
-    color: var(--text);
-    font-family: inherit;
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
 }
 
+.filter-btn {
+    font-family: inherit;
+    font-size: 0.8rem;
+    padding: 0.3rem 0.6rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.1s ease;
+}
+.filter-btn:hover {
+    border-color: var(--text);
+    color: var(--text);
+}
+.filter-btn.active {
+    background: var(--text);
+    color: var(--bg);
+    border-color: var(--text);
+}
+
+/* Table */
 table {
     width: 100%;
     border-collapse: collapse;
@@ -106,19 +122,25 @@ tr.skipped td:not(.col-action) {
     text-decoration: line-through;
 }
 
-/* Guide Status Typographic Hierarchy (Applied to Row) */
+/* Guide Status Hierarchy */
 tr.status-required td:not(.col-action) {
     font-weight: 600;
     color: var(--text);
 }
 tr.status-recommended td:not(.col-action) {
-    font-weight: 400;
-    color: var(--muted);
+    font-weight: 500;
+    color: #00796b;
 }
 tr.status-filler td:not(.col-action) {
     font-weight: 400;
     font-style: italic;
     color: var(--border);
+}
+
+@media (prefers-color-scheme: dark) {
+    tr.status-recommended td:not(.col-action) {
+        color: #4db6ac;
+    }
 }
 
 /* Action Buttons */
@@ -158,7 +180,6 @@ tr.status-filler td:not(.col-action) {
 #bulk-actions.active {
     display: flex;
 }
-
 #bulk-count {
     font-size: 0.875rem;
     color: var(--muted);
@@ -178,6 +199,7 @@ tr.status-filler td:not(.col-action) {
     color: var(--text);
 }
 
+/* Footer */
 footer {
     display: flex;
     gap: 1rem;
