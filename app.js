@@ -116,7 +116,7 @@
           <button class="action-btn ${uStatus === "skipped" ? "active-skipped" : ""}" data-action="skipped" title="Mark Skipped">S</button>
         </td>
         <td class="col-id">${ep.id}</td>
-        <td>${ep.title}</td>
+        <td>${ep.title}${uStatus === "watched" ? " ✓" : ""}</td>
         <td class="col-status">${ep.status}</td>
       </tr>`;
 

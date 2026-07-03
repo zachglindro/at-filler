@@ -137,7 +137,7 @@ th {
 
 /* User Tracking States */
 tr.watched td:not(.col-action) {
-    background: var(--watched-bg);
+    color: var(--muted);
 }
 tr.skipped td:not(.col-action) {
     color: var(--skipped-text);
