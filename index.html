@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>AT Tracker</title>
+        <link rel="stylesheet" href="style.css" />
+    </head>
+    <body>
+        <header>
+            <h1>Adventure Time Tracker</h1>
+            <p id="progress-stats">Loading...</p>
+        </header>
+
+        <nav id="filters">
+            <select id="filter-season">
+                <option value="all">All Seasons</option>
+                <!-- Populated by JS -->
+            </select>
+            <select id="filter-guide">
+                <option value="all">All Guide Status</option>
+                <option value="Required">Required</option>
+                <option value="Recommended">Recommended</option>
+                <option value="Filler">Filler</option>
+            </select>
+            <select id="filter-user">
+                <option value="all">All Tracking</option>
+                <option value="watched">Watched</option>
+                <option value="skipped">Skipped</option>
+                <option value="unwatched">Unwatched</option>
+            </select>
+        </nav>
+
+        <main>
+            <table>
+                <thead>
+                    <tr>
+                        <th class="col-action">Mark</th>
+                        <th class="col-id">ID</th>
+                        <th>Title</th>
+                        <th class="col-status">Guide</th>
+                    </tr>
+                </thead>
+                <tbody id="episode-list">
+                    <!-- Populated by JS -->
+                </tbody>
+            </table>
+        </main>
+
+        <footer>
+            <button id="btn-export">Export Data</button>
+            <button id="btn-import">Import Data</button>
+            <input
+                type="file"
+                id="file-import"
+                accept=".json"
+                style="display: none"
+            />
+        </footer>
+
+        <script src="data.js"></script>
+        <script src="app.js"></script>
+    </body>
+</html>
