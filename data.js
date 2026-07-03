@@ -277,7 +277,7 @@ const EPISODES = [
     "episode": 9,
     "title": "The Other Tarts",
     "status": "Recommended",
-    "reason": "Introduces Princess Bubblegum’s insensitive micromanaging tendencies."
+    "reason": "Introduces Princess Bubblegum's insensitive micromanaging tendencies."
   },
   {
     "id": "S02E10",
@@ -644,6 +644,14 @@ const EPISODES = [
     "season": 4,
     "episode": 3,
     "title": "Web Weirdos",
+    "status": "Filler",
+    "reason": "Filler episode."
+  },
+  {
+    "id": "S04E04",
+    "season": 4,
+    "episode": 4,
+    "title": "Dream of Love",
     "status": "Filler",
     "reason": "Filler episode."
   },
@@ -1235,7 +1243,7 @@ const EPISODES = [
     "id": "S05E52",
     "season": 5,
     "episode": 52,
-    "title": "Billy’s Bucket List",
+    "title": "Billy's Bucket List",
     "status": "Required",
     "reason": "Introduces the plot regarding Finn's biological father."
   },
