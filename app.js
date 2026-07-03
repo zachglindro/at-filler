@@ -26,6 +26,10 @@
       guide: parseFilterArray(savedState?.filters?.guide),
       user: parseFilterArray(savedState?.filters?.user),
     },
+    showReasons:
+      savedState && typeof savedState.showReasons === "boolean"
+        ? savedState.showReasons
+        : false,
     currentFilteredIds: [],
   };
 
@@ -66,6 +70,13 @@
   }
   syncFilterUI();
 
+  function syncReasonsUI() {
+    const btn = document.getElementById("toggle-reasons");
+    document.body.classList.toggle("hide-reasons", !state.showReasons);
+    btn.textContent = state.showReasons ? "Hide Reasons" : "Show Reasons";
+  }
+  syncReasonsUI();
+
   // 4. CORE RENDER
   function render() {
     const filtered = EPISODES.filter((ep) => {
@@ -98,15 +109,21 @@
         if (uStatus === "watched") rowClass += " watched";
         if (uStatus === "skipped") rowClass += " skipped";
 
-        return `<tr class="${rowClass}" data-id="${ep.id}">
+        // Main Episode Row
+        const mainRow = `<tr class="${rowClass}" data-id="${ep.id}">
         <td class="col-action">
           <button class="action-btn ${uStatus === "watched" ? "active-watched" : ""}" data-action="watched" title="Mark Watched">W</button>
           <button class="action-btn ${uStatus === "skipped" ? "active-skipped" : ""}" data-action="skipped" title="Mark Skipped">S</button>
         </td>
         <td class="col-id">${ep.id}</td>
-        <td title="${ep.reason}">${ep.title}</td>
+        <td>${ep.title}</td>
         <td class="col-status">${ep.status}</td>
       </tr>`;
+
+        // Reason Detail Row
+        const reasonRow = `<tr class="reason-row ${rowClass}"><td colspan="4">${ep.reason}</td></tr>`;
+
+        return mainRow + reasonRow;
       })
       .join("");
 
@@ -132,6 +149,12 @@
   }
 
   // 5. EVENT LISTENERS
+  document.getElementById("toggle-reasons").addEventListener("click", () => {
+    state.showReasons = !state.showReasons;
+    syncReasonsUI();
+    saveState();
+  });
+
   filtersNav.addEventListener("click", (e) => {
     const btn = e.target.closest(".filter-btn");
     if (!btn) return;

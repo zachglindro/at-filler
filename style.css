@@ -84,6 +84,28 @@ h1 {
     border-color: var(--text);
 }
 
+/* View Controls */
+#toggle-reasons {
+    font-family: inherit;
+    font-size: 0.8rem;
+    padding: 0.3rem 0.6rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+}
+
+#toggle-reasons:hover {
+    background: var(--border);
+    color: var(--text);
+}
+
+/* The instant hide trigger */
+body.hide-reasons .reason-row {
+    display: none;
+}
+
 /* Table */
 table {
     width: 100%;
@@ -215,4 +237,24 @@ button {
 }
 button:hover {
     background: var(--border);
+}
+
+/* Reason Detail Rows */
+.reason-row td {
+    font-size: 0.85rem;
+    color: var(--muted);
+    padding-top: 0;
+    padding-bottom: 0.75rem;
+    /* Indent to align roughly with the Title column */
+    padding-left: 6rem;
+    border-bottom: 1px solid var(--border);
+    font-style: normal; /* Override filler italic for better readability */
+    font-weight: 400; /* Override required bold for better readability */
+}
+
+/* Dark mode nudge for better contrast */
+@media (prefers-color-scheme: dark) {
+    .reason-row td {
+        color: #777;
+    }
 }
